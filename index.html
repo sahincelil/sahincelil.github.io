@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Şahin Celil Eker · AI Stratejisti · Otonom Sistem Mimarı</title>
+<meta name="description" content="PC'nizde yaşayan otonom AI sistemleri, MCP Mesh kurulumu, AI workflow audit. Kripto ve kart ile ödeme." />
+<meta property="og:title" content="Şahin Celil Eker · AI Stratejisti" />
+<meta property="og:description" content="Otonom AI sistemleri & MCP Mesh kurulumu. Danışmanlık $47'den." />
+<style>
+  :root { --bg:#06080d; --panel:#0e1320; --panel2:#131a2b; --border:#1f2942; --text:#e7eefa; --muted:#8595b6; --accent:#ff3b6a; --accent2:#6dd0ff; --gold:#ffc857; --green:#34d399; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:radial-gradient(ellipse at top,#0b1224 0%,#06080d 60%); color:var(--text); min-height:100vh; }
+  .hero { max-width:1200px; margin:0 auto; padding:60px 24px 20px; text-align:center; }
+  .hero h1 { font-size:52px; font-weight:800; margin:0 0 12px; background:linear-gradient(90deg,var(--accent),var(--gold)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; line-height:1.1; }
+  .hero h1 small { display:block; font-size:17px; -webkit-text-fill-color:var(--muted); color:var(--muted); font-weight:500; margin-top:8px; }
+  .hero p { font-size:17px; color:var(--muted); max-width:640px; margin:14px auto 0; line-height:1.6; }
+  .chips { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin:22px 0; }
+  .chip { padding:5px 13px; border-radius:999px; background:var(--panel); border:1px solid var(--border); color:var(--muted); font-size:12px; }
+  .chip.gold { color:var(--gold); border-color:var(--gold); }
+  .chip.accent { color:var(--accent); border-color:var(--accent); }
+  .container { max-width:1200px; margin:0 auto; padding:24px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:16px; margin-top:20px; }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:22px; position:relative; overflow:hidden; display:flex; flex-direction:column; }
+  .card.featured { border-color:var(--gold); box-shadow:0 0 30px rgba(255,200,87,.12); }
+  .card.featured::before { content:'⭐ ÖNERİLEN'; position:absolute; top:10px; right:10px; background:var(--gold); color:#000; padding:2px 8px; border-radius:4px; font-size:10px; font-weight:700; }
+  .cat-badge { display:inline-block; padding:2px 8px; border-radius:4px; font-size:10px; text-transform:uppercase; letter-spacing:.8px; margin-bottom:8px; align-self:flex-start; }
+  .cat-service { background:rgba(109,208,255,.15); color:var(--accent2); }
+  .cat-subscription { background:rgba(255,200,87,.15); color:var(--gold); }
+  .cat-digital { background:rgba(52,211,153,.15); color:var(--green); }
+  .cat-donation { background:rgba(255,59,106,.15); color:var(--accent); }
+  .card h3 { margin:6px 0; font-size:20px; }
+  .card .price { font-size:34px; font-weight:800; color:var(--gold); margin:6px 0; }
+  .card .price small { font-size:14px; color:var(--muted); font-weight:400; }
+  .card .desc { color:var(--muted); font-size:13px; line-height:1.5; margin:8px 0 16px; flex:1; }
+  .btns { display:flex; gap:8px; }
+  .btn { flex:1; padding:11px; border-radius:10px; border:none; cursor:pointer; font-weight:700; font-size:13px; text-decoration:none; text-align:center; }
+  .btn-crypto { background:linear-gradient(90deg,#f7931a,var(--gold)); color:#1a1205; }
+  .btn-card { background:var(--panel2); color:var(--text); border:1px solid var(--border); }
+  .btn:hover { opacity:.9; }
+  .section { margin-top:54px; }
+  .section h2 { font-size:30px; margin:0 0 6px; text-align:center; }
+  .section h2 small { display:block; font-size:14px; color:var(--muted); font-weight:400; margin-top:6px; }
+  .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,.92); z-index:100; align-items:center; justify-content:center; padding:16px; }
+  .modal.show { display:flex; }
+  .box { background:var(--panel); padding:26px; border-radius:16px; max-width:440px; width:100%; border:1px solid var(--gold); }
+  .box h3 { margin:0 0 4px; }
+  .box .sub { color:var(--muted); font-size:13px; margin-bottom:14px; }
+  .chain-tabs { display:flex; gap:6px; margin-bottom:14px; flex-wrap:wrap; }
+  .chain-tab { padding:7px 12px; border-radius:8px; border:1px solid var(--border); background:var(--panel2); color:var(--muted); cursor:pointer; font-size:12px; font-weight:600; }
+  .chain-tab.active { border-color:var(--gold); color:var(--gold); }
+  .qr-wrap { text-align:center; }
+  .qr-wrap img { width:240px; height:240px; background:#fff; padding:10px; border-radius:10px; }
+  .addr { display:block; padding:11px; background:var(--panel2); border-radius:8px; word-break:break-all; font-size:12px; margin-top:12px; color:var(--text); font-family:monospace; }
+  .copy-btn { margin-top:10px; width:100%; padding:11px; background:var(--accent2); color:#04121b; border:none; border-radius:8px; cursor:pointer; font-weight:700; }
+  .note { font-size:12px; color:var(--muted); margin-top:12px; line-height:1.5; }
+  .note a { color:var(--gold); }
+  .close-btn { margin-top:12px; width:100%; padding:10px; background:transparent; color:var(--muted); border:1px solid var(--border); border-radius:8px; cursor:pointer; }
+  .contact { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:26px; max-width:560px; margin:20px auto; text-align:center; }
+  .contact a { color:var(--accent2); text-decoration:none; font-weight:600; }
+  .footer { text-align:center; padding:40px 20px; color:var(--muted); font-size:13px; }
+  .footer a { color:var(--accent2); text-decoration:none; }
+  .social { display:flex; justify-content:center; gap:12px; margin:16px 0; flex-wrap:wrap; }
+  .social a { color:var(--muted); text-decoration:none; padding:8px 14px; border-radius:8px; border:1px solid var(--border); }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>ŞAHİN CELİL EKER<small>AI Stratejisti · Otonom Sistem Mimarı · MCP Mesh Yaratıcısı</small></h1>
+  <div class="chips">
+    <span class="chip gold">🧬 170+ MCP tool</span>
+    <span class="chip accent">⚡ 9 Provider Mesh</span>
+    <span class="chip">₿ Kripto ödeme</span>
+    <span class="chip">🇹🇷 Türkiye</span>
+  </div>
+  <p>PC'nizde <strong>yaşayan</strong> otonom yapay zekâ sistemleri kuruyorum. Claude/GPT aboneliğinizi 9 sağlayıcılı, rate-limit yemeyen bir otomasyon mesh'ine çeviriyorum.</p>
+</div>
+
+<div class="container">
+  <div class="section">
+    <h2>🛒 Hizmetler & Ürünler<small>Kripto ile anında öde (cüzdana direkt) · veya Shopier ile kart/TL</small></h2>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <div class="section">
+    <h2>📬 İletişim<small>Kurumsal / toplu iş veya soru için</small></h2>
+    <div class="contact">
+      <p>İşini otomatikleştirmek mi istiyorsun? Bana yaz, 24 saatte dönerim.</p>
+      <p>📧 <a href="mailto:alfendis@gmail.com?subject=AI%20Otomasyon%20Talebi">alfendis@gmail.com</a></p>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal">
+  <div class="box">
+    <h3 id="m-name">Ürün</h3>
+    <div class="sub" id="m-price"></div>
+    <div class="chain-tabs" id="tabs"></div>
+    <div class="qr-wrap">
+      <img id="qr" alt="QR" />
+      <code class="addr" id="addr"></code>
+      <button class="copy-btn" id="copy">📋 Adresi Kopyala</button>
+    </div>
+    <div class="note">
+      Ödeme <strong>doğrudan Şahin'in cüzdanına</strong> gider (aracı yok). Ödedikten sonra
+      <a id="confirm-mail" href="#">TX hash'ini email ile bildir</a> → hızlı onay.
+    </div>
+    <button class="close-btn" onclick="document.getElementById('modal').classList.remove('show')">Kapat</button>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="social">
+    <a href="mailto:alfendis@gmail.com">📧 Email</a>
+    <a href="https://github.com/sahincelil">⭐ GitHub</a>
+    <a href="https://www.shopier.com/sahincelileker">🛒 Shopier</a>
+  </div>
+  <p>© Şahin Celil Eker · AI MCP Mesh · Otonom Sistem Mimarı</p>
+</div>
+
+<script>
+const SHOPIER = 'https://www.shopier.com/sahincelileker';
+const ADDR = {
+  btc:     { name:'Bitcoin',  addr:'bc1qugpr902vszfkgkzz26cwyesrrd8eknj96sslv7' },
+  eth:     { name:'Ethereum', addr:'0xf49D24D209Cfc2a6559Fd2EB9d8f6952C080cf66' },
+  sol:     { name:'Solana',   addr:'9T1bF3a9n2WENvAA97NL6UkRHqJbnr5nZEyP71ntdjQ3' },
+  polygon: { name:'Polygon',  addr:'0xf49D24D209Cfc2a6559Fd2EB9d8f6952C080cf66' }
+};
+const PRODUCTS = [
+  { id:'consult-30', name:'30dk AI Danışmanlık', priceUsd:47,  category:'service', desc:'30 dakika 1-1 AI strateji görüşmesi — doğrudan Şahin ile.' },
+  { id:'consult-60', name:'60dk Derin Strateji', priceUsd:87,  category:'service', desc:'60 dakika derin AI iş stratejisi + otomasyon yol haritası.' },
+  { id:'ai-audit',   name:'AI Workflow Audit',   priceUsd:197, category:'service', desc:'İş akışını analiz edip baştan sona otomasyon haritası çıkarırım.' },
+  { id:'mcp-setup',  name:'MCP Mesh Kurulumu',   priceUsd:297, category:'service', featured:true, desc:'Kurumunuza özel MCP mesh kurulumu + 1 ay destek.' },
+  { id:'pkg-empire', name:'AI Empire Builder Kit',priceUsd:497, category:'digital', featured:true, desc:'Tam paket: 50+ prompt template + MCP boilerplate + 8 video ders + 90 gün community.' },
+  { id:'sub-bronze', name:'Bronze Üyelik',       priceUsd:19,  category:'subscription', recurring:'monthly', desc:'Aylık AI brief + haftalık prompt template + Discord erişim.' },
+  { id:'sub-silver', name:'Silver Üyelik',       priceUsd:49,  category:'subscription', recurring:'monthly', desc:'+1 saat aylık 1-1 + özel araçlar + öncelikli destek.' },
+  { id:'sub-gold',   name:'Gold Inner Circle',   priceUsd:199, category:'subscription', recurring:'monthly', featured:true, desc:'4 saat 1-1, özel kurulumlar, kendi MCP server\'ınız, doğrudan WhatsApp.' },
+  { id:'tip-jar',    name:'Şahin\'e Bahşiş',      priceUsd:5,   category:'donation', desc:'Yapılanlar hoşuna gittiyse minik bir bahşiş bırak. ❤️' }
+];
+
+const catLabel = { service:'hizmet', subscription:'üyelik', digital:'dijital', donation:'bağış' };
+function esc(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+document.getElementById('grid').innerHTML = PRODUCTS.map(p => `
+  <div class="card ${p.featured?'featured':''}">
+    <span class="cat-badge cat-${p.category}">${catLabel[p.category]}${p.recurring?' · aylık':''}</span>
+    <h3>${esc(p.name)}</h3>
+    <div class="price">$${p.priceUsd}${p.recurring?'<small>/ay</small>':''}</div>
+    <div class="desc">${esc(p.desc)}</div>
+    <div class="btns">
+      <button class="btn btn-crypto" onclick='openCrypto(${JSON.stringify(p).replace(/'/g,"&#39;")})'>₿ Kripto</button>
+      <a class="btn btn-card" href="${SHOPIER}" target="_blank" rel="noopener">💳 Kart/TL</a>
+    </div>
+  </div>`).join('');
+
+let current = null, currentChain = 'btc';
+function openCrypto(p){
+  current = p; currentChain = 'btc';
+  document.getElementById('m-name').textContent = p.name;
+  document.getElementById('m-price').textContent = '$' + p.priceUsd + (p.recurring?' / ay':'') + ' · kripto eşdeğeri';
+  document.getElementById('tabs').innerHTML = Object.keys(ADDR).map(k =>
+    `<div class="chain-tab ${k==='btc'?'active':''}" onclick="setChain('${k}')">${ADDR[k].name}</div>`).join('');
+  setChain('btc');
+  document.getElementById('modal').classList.add('show');
+}
+function setChain(k){
+  currentChain = k;
+  document.querySelectorAll('.chain-tab').forEach(t => t.classList.toggle('active', t.textContent===ADDR[k].name));
+  const a = ADDR[k].addr;
+  document.getElementById('addr').textContent = a;
+  document.getElementById('qr').src = 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=' + encodeURIComponent(a);
+  const subj = encodeURIComponent('Ödeme bildirimi: ' + (current?current.name:''));
+  const bdy = encodeURIComponent('Ürün: ' + (current?current.name:'') + '\nZincir: ' + ADDR[k].name + '\nAdres: ' + a + '\nTX hash: \nİsim/iletişim: ');
+  document.getElementById('confirm-mail').href = 'mailto:alfendis@gmail.com?subject=' + subj + '&body=' + bdy;
+}
+document.getElementById('copy').addEventListener('click', () => {
+  navigator.clipboard.writeText(ADDR[currentChain].addr).then(() => {
+    const b = document.getElementById('copy'); b.textContent = '✅ Kopyalandı'; setTimeout(()=>b.textContent='📋 Adresi Kopyala',1500);
+  });
+});
+</script>
+</body>
+</html>
