@@ -62,6 +62,7 @@
   .footer a { color:var(--accent2); text-decoration:none; }
   .social { display:flex; justify-content:center; gap:12px; margin:16px 0; flex-wrap:wrap; }
   .social a { color:var(--muted); text-decoration:none; padding:8px 14px; border-radius:8px; border:1px solid var(--border); }
+.preview-link{display:block;margin-top:10px;font-size:.9em;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -128,6 +129,7 @@ const ADDR = {
   polygon: { name:'Polygon',  addr:'0xf49D24D209Cfc2a6559Fd2EB9d8f6952C080cf66' }
 };
 const PRODUCTS = [
+  { id:'kuafor-50', name:'Kuaförler için 50 Hazır Cevap', priceUsd:5, category:'digital', featured:true, preview:'urunler/kuafor-onizleme.pdf', shopier:'', desc:'WhatsApp, Instagram DM ve Google yorumları için 50 Türkçe hazır cevap: fiyat, randevu, iptal, adres, ödeme, şikâyet, kampanya. PDF + kopyala-yapıştır metni. ₺249. Ödemeden sonra dosya e-postanıza gönderilir.' },
   { id:'dukkan-cevap',   name:'Hazır Cevaplar (işletme)', priceUsd:49,  category:'service', desc:'Küçük işletmeler için: en sık 20 soruya Türkçe hazır cevap, WhatsApp/Instagram hazır yanıt kurulumu, 3 takip mesajı. ≈ ₺2.500, tek seferlik.' },
   { id:'dukkan-asistan', name:'Dükkân Asistanı kurulumu', priceUsd:96,  category:'service', featured:true, desc:'İşletmene özel Türkçe web sohbet asistanı + hazır cevaplar. ≈ ₺4.900 kurulum; aylık bakım ayrıca ≈ ₺750 (15 USDT).' },
   { id:'dukkan-bakim',   name:'Dükkân Asistanı aylık',    priceUsd:15,  category:'subscription', recurring:'monthly', desc:'Asistanın aylık güncellemesi ve kısa kullanım raporu. ≈ ₺750/ay. İçerik paketiyle ≈ ₺1.900/ay.' },
@@ -153,8 +155,9 @@ document.getElementById('grid').innerHTML = PRODUCTS.map(p => `
     <div class="desc">${esc(p.desc)}</div>
     <div class="btns">
       <button class="btn btn-crypto" onclick='openCrypto(${JSON.stringify(p).replace(/'/g,"&#39;")})'>₿ Kripto</button>
-      <a class="btn btn-card" href="${SHOPIER}" target="_blank" rel="noopener">💳 Kart/TL</a>
+      <a class="btn btn-card" href="${p.shopier||SHOPIER}" target="_blank" rel="noopener">💳 Kart/TL</a>
     </div>
+    ${p.preview?`<a class="preview-link" href="${p.preview}" target="_blank" rel="noopener">📄 Ücretsiz 5 cevaplık önizleme</a>`:''}
   </div>`).join('');
 
 let current = null, currentChain = 'btc';
