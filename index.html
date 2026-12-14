@@ -101,6 +101,7 @@
     <div class="qr-wrap">
       <img id="qr" alt="QR" />
       <code class="addr" id="addr"></code>
+      <div class="note" id="chain-hint" style="margin:8px 0"></div>
       <button class="copy-btn" id="copy">📋 Adresi Kopyala</button>
     </div>
     <div class="note">
@@ -123,6 +124,7 @@
 <script>
 const SHOPIER = 'https://www.shopier.com/sahincelileker';
 const ADDR = {
+  usdt:    { name:'USDT (TRC20)', addr:'TCkUUExqyibkMShTFGM4aUY2uZsogq1QSA', hint:'Yalnızca USDT gönderin. Borsadan çekerken ağ olarak TRON (TRC20) seçin; başka ağdan gönderilen USDT kaybolabilir.' },
   btc:     { name:'Bitcoin',  addr:'bc1qugpr902vszfkgkzz26cwyesrrd8eknj96sslv7' },
   eth:     { name:'Ethereum', addr:'0xf49D24D209Cfc2a6559Fd2EB9d8f6952C080cf66' },
   sol:     { name:'Solana',   addr:'9T1bF3a9n2WENvAA97NL6UkRHqJbnr5nZEyP71ntdjQ3' },
@@ -161,12 +163,12 @@ document.getElementById('grid').innerHTML = PRODUCTS.map(p => `
 
 let current = null, currentChain = 'btc';
 function openCrypto(p){
-  current = p; currentChain = 'btc';
+  current = p; currentChain = 'usdt';
   document.getElementById('m-name').textContent = p.name;
   document.getElementById('m-price').textContent = '$' + p.priceUsd + (p.recurring?' / ay':'') + ' · kripto eşdeğeri';
   document.getElementById('tabs').innerHTML = Object.keys(ADDR).map(k =>
-    `<div class="chain-tab ${k==='btc'?'active':''}" onclick="setChain('${k}')">${ADDR[k].name}</div>`).join('');
-  setChain('btc');
+    `<div class="chain-tab ${k==='usdt'?'active':''}" onclick="setChain('${k}')">${ADDR[k].name}</div>`).join('');
+  setChain('usdt');
   document.getElementById('modal').classList.add('show');
 }
 function setChain(k){
@@ -174,6 +176,8 @@ function setChain(k){
   document.querySelectorAll('.chain-tab').forEach(t => t.classList.toggle('active', t.textContent===ADDR[k].name));
   const a = ADDR[k].addr;
   document.getElementById('addr').textContent = a;
+  document.getElementById('chain-hint').textContent = ADDR[k].hint || 'Ürün fiyatının bu coindeki karşılığını gönderin.';
+  document.getElementById('m-price').textContent = k==='usdt' ? (current.priceUsd + ' USDT' + (current.recurring?' / ay':'')) : ('$' + current.priceUsd + (current.recurring?' / ay':'') + ' · kripto eşdeğeri');
   document.getElementById('qr').src = 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=' + encodeURIComponent(a);
   const subj = encodeURIComponent('Ödeme bildirimi: ' + (current?current.name:''));
   const bdy = encodeURIComponent('Ürün: ' + (current?current.name:'') + '\nZincir: ' + ADDR[k].name + '\nAdres: ' + a + '\nTX hash: \nİsim/iletişim: ');
