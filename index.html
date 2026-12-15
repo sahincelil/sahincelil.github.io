@@ -134,9 +134,9 @@
 
 <div class="container">
   <div class="section">
-    <h2>🛒 Hizmetler & Ürünler<small>Kripto ile anında öde (cüzdana direkt) · veya Shopier ile kart/TL</small></h2>
+    <h2>🛒 Hizmetler & Ürünler<small>Kripto (USDT) ile anında öde · Kart/TL için “Kart/TL ile sipariş”e bas, ödeme yolu e-posta yanıtıyla 24 saat içinde gelir</small></h2>
     <div class="grid" id="grid"></div>
-    <noscript><ul><li>Kuaförler için 50 Hazır Cevap (Kendin Kur Kiti): $5 (₺249)</li><li>Artık Mesaj Kaçırma, Benim Yerime Kur: $29 (₺1.500, ilk 3 işletme)</li><li>Aylık Cevap Güncelleme: $10/ay</li></ul></noscript>
+    <noscript><ul><li>Kuaförler için 50 Hazır Cevap (Kendin Kur Kiti): $5 (₺249)</li><li>Butik ve Giyim Mağazaları için 50 Hazır Cevap: $5 (₺249)</li><li>Oto Servis ve Tamirhaneler için 50 Hazır Cevap: $5 (₺249)</li><li>Sipariş: <a href="mailto:alfendis@gmail.com?subject=Sipari%C5%9F">alfendis@gmail.com</a></li><li>Artık Mesaj Kaçırma, Benim Yerime Kur: $29 (₺1.500, ilk 3 işletme)</li><li>Aylık Cevap Güncelleme: $10/ay</li></ul></noscript>
   </div>
 
   <div class="section">
@@ -186,11 +186,11 @@ const ADDR = {
   polygon: { name:'Polygon',  addr:'0xf49D24D209Cfc2a6559Fd2EB9d8f6952C080cf66' }
 };
 const PRODUCTS = [
-  { id:'kuafor-50', name:'Kuaförler için 50 Hazır Cevap (Kendin Kur Kiti)', priceUsd:5, category:'digital', featured:true, preview:'urunler/kuafor-onizleme.pdf', shopier:'', desc:'WhatsApp, Instagram DM ve Google yorumları için 50 Türkçe hazır cevap: fiyat, randevu, iptal, adres, ödeme, şikâyet, kampanya. PDF + kopyala-yapıştır metni. ₺249. Ödemeden sonra dosya e-postanıza gönderilir.' },
-  { id:'butik-50', name:'Butik ve Giyim Mağazaları için 50 Hazır Cevap (Kendin Kur Kiti)', priceUsd:5, category:'digital', featured:true, preview:'urunler/butik-onizleme.pdf', shopier:'', desc:'Instagram DM ve WhatsApp için 50 Türkçe hazır cevap: beden, stok ve ayırma, fiyat, ödeme, kargo, iade/değişim, şikâyet, yeni koleksiyon. PDF + kopyala-yapıştır metni. ₺249. Ödemeden sonra dosya e-postanıza gönderilir.' },
-  { id:'oto-servis-50', name:'Oto Servis ve Tamirhaneler için 50 Hazır Cevap (Kendin Kur Kiti)', priceUsd:5, category:'digital', featured:true, preview:'urunler/oto-servis-onizleme.pdf', shopier:'', desc:'WhatsApp ve Google yorumları için 50 Türkçe hazır cevap: fiyat/teklif, randevu, parça bekleme, araç hazır bildirimi, garanti, ödeme, şikâyet, bakım hatırlatma. PDF + kopyala-yapıştır metni. ₺249. Ödemeden sonra dosya e-postanıza gönderilir.' },
-  { id:'mesaj-kur',   name:'Artık Mesaj Kaçırma: Benim Yerime Kur', priceUsd:29,  category:'service', featured:true, desc:'WhatsApp Business (karşılama, uzakta mesajı, hızlı yanıtlar, etiketler) ve Instagram (SSS, anında yanıt) ücretsiz otomatik cevaplarını işletmene özel 25-40 Türkçe cevapla 48 saatte kurarım. Şifre istemem. İlk 3 işletmeye ₺1.500 (29 USDT), sonra ₺2.500 (49 USDT). 7 gün ücretsiz düzeltme.' },
-  { id:'mesaj-guncelleme', name:'Aylık Cevap Güncelleme', priceUsd:10, category:'subscription', recurring:'monthly', desc:'Fiyat, kampanya ve tatil değişince hazır cevapların güncellenir; ayda bir en çok sorulan özeti. ≈ ₺500/ay, isteğe bağlı, istediğin ay bırakırsın.' },
+  { id:'kuafor-50', name:'Kuaförler için 50 Hazır Cevap (Kendin Kur Kiti)', priceUsd:5, priceTry:249, category:'digital', featured:true, preview:'urunler/kuafor-onizleme.pdf', shopier:'', desc:'WhatsApp, Instagram DM ve Google yorumları için 50 Türkçe hazır cevap: fiyat, randevu, iptal, adres, ödeme, şikâyet, kampanya. PDF + kopyala-yapıştır metni. ₺249. Ödemeden sonra dosya e-postanıza gönderilir.' },
+  { id:'butik-50', name:'Butik ve Giyim Mağazaları için 50 Hazır Cevap (Kendin Kur Kiti)', priceUsd:5, priceTry:249, category:'digital', featured:true, preview:'urunler/butik-onizleme.pdf', shopier:'', desc:'Instagram DM ve WhatsApp için 50 Türkçe hazır cevap: beden, stok ve ayırma, fiyat, ödeme, kargo, iade/değişim, şikâyet, yeni koleksiyon. PDF + kopyala-yapıştır metni. ₺249. Ödemeden sonra dosya e-postanıza gönderilir.' },
+  { id:'oto-servis-50', name:'Oto Servis ve Tamirhaneler için 50 Hazır Cevap (Kendin Kur Kiti)', priceUsd:5, priceTry:249, category:'digital', featured:true, preview:'urunler/oto-servis-onizleme.pdf', shopier:'', desc:'WhatsApp ve Google yorumları için 50 Türkçe hazır cevap: fiyat/teklif, randevu, parça bekleme, araç hazır bildirimi, garanti, ödeme, şikâyet, bakım hatırlatma. PDF + kopyala-yapıştır metni. ₺249. Ödemeden sonra dosya e-postanıza gönderilir.' },
+  { id:'mesaj-kur',   name:'Artık Mesaj Kaçırma: Benim Yerime Kur', priceUsd:29, priceTry:1500, category:'service', featured:true, shopier:'', desc:'WhatsApp Business (karşılama, uzakta mesajı, hızlı yanıtlar, etiketler) ve Instagram (SSS, anında yanıt) ücretsiz otomatik cevaplarını işletmene özel 25-40 Türkçe cevapla 48 saatte kurarım. Şifre istemem. İlk 3 işletmeye ₺1.500 (29 USDT), sonra ₺2.500 (49 USDT). 7 gün ücretsiz düzeltme.' },
+  { id:'mesaj-guncelleme', name:'Aylık Cevap Güncelleme', priceUsd:10, priceTry:500, category:'subscription', shopier:'', recurring:'monthly', desc:'Fiyat, kampanya ve tatil değişince hazır cevapların güncellenir; ayda bir en çok sorulan özeti. ≈ ₺500/ay, isteğe bağlı, istediğin ay bırakırsın.' },
   { id:'consult-30', name:'30dk AI Danışmanlık', priceUsd:47,  category:'service', desc:'30 dakika 1-1 AI strateji görüşmesi — doğrudan Şahin ile.' },
   { id:'consult-60', name:'60dk Derin Strateji', priceUsd:87,  category:'service', desc:'60 dakika derin AI iş stratejisi + otomasyon yol haritası.' },
   { id:'ai-audit',   name:'AI Workflow Audit',   priceUsd:197, category:'service', desc:'İş akışını analiz edip baştan sona otomasyon haritası çıkarırım.' },
@@ -205,6 +205,18 @@ const PRODUCTS = [
 const catLabel = { service:'hizmet', subscription:'üyelik', digital:'dijital', donation:'bağış' };
 function esc(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
+function cardOrderMail(p){
+  const tl = p.priceTry ? ('₺' + p.priceTry.toLocaleString('tr-TR') + (p.recurring?'/ay':'') + ' ($' + p.priceUsd + ')') : ('$' + p.priceUsd);
+  const subj = encodeURIComponent('Sipariş (Kart/TL): ' + p.name);
+  const bdy = encodeURIComponent('Merhaba, bu ürünü Türk lirası ile almak istiyorum.\nÜrün: ' + p.name + '\nFiyat: ' + tl + '\nİşletme adı: \nÖdeme tercihi (kart / havale): \nDosyanın/yanıtın gönderileceği e-posta: ');
+  return 'mailto:alfendis@gmail.com?subject=' + subj + '&body=' + bdy;
+}
+function cardBtn(p){
+  if (p.shopier) return `<a class="btn btn-card" href="${p.shopier}" target="_blank" rel="noopener">💳 Kart/TL</a>`;
+  if (p.shopier === '') return `<a class="btn btn-card" href="${cardOrderMail(p)}" title="Ödeme bağlantısı e-posta yanıtıyla gönderilir">💳 Kart/TL ile sipariş</a>`;
+  return `<a class="btn btn-card" href="${SHOPIER}" target="_blank" rel="noopener">💳 Kart/TL</a>`;
+}
+
 document.getElementById('grid').innerHTML = PRODUCTS.map(p => `
   <div class="card ${p.featured?'featured':''}">
     <span class="cat-badge cat-${p.category}">${catLabel[p.category]}${p.recurring?' · aylık':''}</span>
@@ -213,7 +225,7 @@ document.getElementById('grid').innerHTML = PRODUCTS.map(p => `
     <div class="desc">${esc(p.desc)}</div>
     <div class="btns">
       <button class="btn btn-crypto" onclick='openCrypto(${JSON.stringify(p).replace(/'/g,"&#39;")})'>₿ Kripto</button>
-      <a class="btn btn-card" href="${p.shopier||SHOPIER}" target="_blank" rel="noopener">💳 Kart/TL</a>
+      ${cardBtn(p)}
     </div>
     ${p.preview?`<a class="preview-link" href="${p.preview}" target="_blank" rel="noopener">📄 Ücretsiz 5 cevaplık önizleme</a>`:''}
   </div>`).join('');
