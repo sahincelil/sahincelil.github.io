@@ -1,0 +1,24 @@
+name: Arama motorlarına bildir (IndexNow)
+
+# main'e her yayında sitemap.xml'deki sayfaları Bing, Yandex ve diğer
+# IndexNow arama motorlarına bildirir. Ücretsiz, hesap gerektirmez.
+on:
+  push:
+    branches: [main]
+    paths: ['**.html', 'sitemap.xml', '*.txt']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: true
+
+jobs:
+  bildir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash .github/indexnow.sh
