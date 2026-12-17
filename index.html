@@ -129,7 +129,7 @@
     <span class="chip">🇹🇷 Türkiye</span>
   </div>
   <p>PC'nizde <strong>yaşayan</strong> otonom yapay zekâ sistemleri kuruyorum. Claude/GPT aboneliğinizi 9 sağlayıcılı, rate-limit yemeyen bir otomasyon mesh'ine çeviriyorum.</p>
-  <p><strong>Artık Mesaj Kaçırma:</strong> kuaför, kafe, butik, oto servis gibi küçük işletmelerin WhatsApp Business ve Instagram DM sorularına (fiyat, randevu, adres, açık saatler) otomatik ve hazır Türkçe cevap kurulumu. <a href="esnaf-whatsapp-hazir-cevap/" style="color:var(--gold)">Ücretsiz: Esnaf için 10 WhatsApp hazır cevabı →</a> Sektöre özel: <a href="kafe-restoran-whatsapp-hazir-cevap/" style="color:var(--gold)">Kafe/Restoran</a>, <a href="butik-giyim-instagram-dm-hazir-cevap/" style="color:var(--gold)">Butik/Giyim</a>, <a href="oto-servis-whatsapp-hazir-cevap/" style="color:var(--gold)">Oto servis</a>.</p>
+  <p><strong>Artık Mesaj Kaçırma:</strong> kuaför, kafe, butik, oto servis gibi küçük işletmelerin WhatsApp Business ve Instagram DM sorularına (fiyat, randevu, adres, açık saatler) otomatik ve hazır Türkçe cevap kurulumu. <a href="esnaf-whatsapp-hazir-cevap/" style="color:var(--gold)">Ücretsiz: Esnaf için 10 WhatsApp hazır cevabı →</a> Sektöre özel: <a href="kafe-restoran-whatsapp-hazir-cevap/" style="color:var(--gold)">Kafe/Restoran</a>, <a href="butik-giyim-instagram-dm-hazir-cevap/" style="color:var(--gold)">Butik/Giyim</a>, <a href="oto-servis-whatsapp-hazir-cevap/" style="color:var(--gold)">Oto servis</a>, <a href="kuafor-randevu-hatirlatma-mesaji/" style="color:var(--gold)">Kuaför randevu hatırlatma mesajları</a>.</p>
 </div>
 
 <div class="container">
@@ -218,7 +218,7 @@ function cardBtn(p){
 }
 
 document.getElementById('grid').innerHTML = PRODUCTS.map(p => `
-  <div class="card ${p.featured?'featured':''}">
+  <div class="card ${p.featured?'featured':''}" id="urun-${p.id}">
     <span class="cat-badge cat-${p.category}">${catLabel[p.category]}${p.recurring?' · aylık':''}</span>
     <h3>${esc(p.name)}</h3>
     <div class="price">$${p.priceUsd}${p.recurring?'<small>/ay</small>':''}</div>
@@ -229,6 +229,16 @@ document.getElementById('grid').innerHTML = PRODUCTS.map(p => `
     </div>
     ${p.preview?`<a class="preview-link" href="${p.preview}" target="_blank" rel="noopener">📄 Ücretsiz 5 cevaplık önizleme</a>`:''}
   </div>`).join('');
+
+// Ücretsiz sayfalardan gelen "/#urun-<id>" bağlantısı: kart JS ile çizildiği için tarayıcı kendisi kaydıramaz.
+(function(){
+  const h = decodeURIComponent(location.hash || '');
+  if (!h.startsWith('#urun-')) return;
+  const el = document.getElementById(h.slice(1));
+  if (!el) return;
+  el.style.outline = '2px solid var(--gold)'; el.style.outlineOffset = '4px';
+  el.scrollIntoView({block:'center'});
+})();
 
 let current = null, currentChain = 'btc';
 function openCrypto(p){
